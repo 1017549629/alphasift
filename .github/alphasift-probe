@@ -1,3 +1,5 @@
 2026-12-04: manually requested A-share cloud data smoke test.
 2026-12-04: verify native strategies and structured report using the warmed cache.
 2026-12-04: start the report smoke test on the verified deployment revision.
+
+2026-12-04: manual formal close run requested after the missed schedule.
