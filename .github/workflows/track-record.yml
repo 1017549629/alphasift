@@ -47,7 +47,8 @@ jobs:
       - name: Check for completed Shanghai session
         id: complete
         env:
-          PROBE: ${{ (github.event_name == 'push' && github.event.head_commit.message != 'Run AlphaSift formal close for 2026-12-04') || inputs.probe || false }}
+          PROBE: ${{ github.event_name == 'push' || inputs.probe || false }}
+          TRIGGER_CRON: ${{ github.event.schedule || '' }}
         run: |
           python3 - <<'PY'
           import json
@@ -85,6 +86,8 @@ jobs:
           with Path(os.environ["GITHUB_OUTPUT"]).open("a") as out:
               print(f"complete={str(complete).lower()}", file=out)
           print(f"Shanghai session {day}: already complete={complete}")
+          if os.environ["TRIGGER_CRON"]:
+              print("Schedule:", os.environ["TRIGGER_CRON"])
           PY
 
   pack:
@@ -95,7 +98,7 @@ jobs:
       mode: update
       days: "250"
       source: auto
-      probe: ${{ (github.event_name == 'push' && github.event.head_commit.message != 'Run AlphaSift formal close for 2026-12-04') || inputs.probe || false }}
+      probe: ${{ github.event_name == 'push' || inputs.probe || false }}
 
   record:
     needs: [check, pack]
@@ -136,7 +139,7 @@ jobs:
         env:
           PACK_RESULT: ${{ needs.pack.result }}
           PACK_TRADE_DATE: ${{ needs.pack.outputs.trade_date }}
-          PROBE: ${{ (github.event_name == 'push' && github.event.head_commit.message != 'Run AlphaSift formal close for 2026-12-04') || inputs.probe || false }}
+          PROBE: ${{ github.event_name == 'push' || inputs.probe || false }}
         run: |
           set -euo pipefail
           day="${PACK_TRADE_DATE:-$(TZ=Asia/Shanghai date +%F)}"
@@ -147,13 +150,9 @@ jobs:
 
       - name: Evaluate strategy T+N
         id: evaluation
-        if: steps.report.outcome == 'success'
-        env:
-          PROBE: ${{ (github.event_name == 'push' && github.event.head_commit.message != 'Run AlphaSift formal close for 2026-12-04') || inputs.probe || false }}
+        if: steps.report.outcome == 'success' && github.event_name != 'push' && inputs.probe != true
         continue-on-error: true
-        run: |
-          if [ "$PROBE" = "true" ]; then exit 0; fi
-          timeout 6m python scripts/track_record.py evaluate --track track --markets cn --pack-dir "$ALPHASIFT_PACK_DIR"
+        run: timeout 6m python scripts/track_record.py evaluate --track track --markets cn --pack-dir "$ALPHASIFT_PACK_DIR"
 
       - name: Commit structured output to track-record
         if: ${{ !cancelled() && steps.report.outcome != 'skipped' && env.ALPHASIFT_ENABLE_LEDGER == 'true' }}
@@ -162,7 +161,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPORT_OUTCOME: ${{ steps.report.outcome }}
           EVALUATION_OUTCOME: ${{ steps.evaluation.outcome }}
-          PROBE: ${{ (github.event_name == 'push' && github.event.head_commit.message != 'Run AlphaSift formal close for 2026-12-04') || inputs.probe || false }}
+          PROBE: ${{ github.event_name == 'push' || inputs.probe || false }}
         run: |
           set -euo pipefail
           if [ "$PROBE" = "true" ]; then
