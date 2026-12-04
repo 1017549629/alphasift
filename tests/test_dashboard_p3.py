@@ -325,11 +325,13 @@ def test_workflows_valid_yaml_and_no_secret_echo() -> None:
 
     tr_data, tr_text = loaded["track-record.yml"]
     tr_on = tr_data.get("on") if "on" in tr_data else tr_data[True]
-    assert tr_on["schedule"] == [{"cron": "30 10 * * 1-5"}]
+    assert tr_on["schedule"] == [{"cron": "37 10 * * 1-5"}, {"cron": "7 11 * * 1-5"}]
     assert tr_on["push"]["paths"] == [".github/alphasift-probe"]
-    assert set(tr_data["jobs"]) == {"pack", "record"}
+    assert set(tr_data["jobs"]) == {"check", "pack", "record"}
+    assert tr_data["jobs"]["pack"]["needs"] == "check"
+    assert tr_data["jobs"]["pack"]["if"] == "needs.check.outputs.complete == 'false'"
     assert tr_data["jobs"]["pack"]["uses"] == "./.github/workflows/data-pack.yml"
-    assert tr_data["jobs"]["record"]["needs"] == "pack"
+    assert tr_data["jobs"]["record"]["needs"] == ["check", "pack"]
     assert tr_data["env"]["ALPHASIFT_ENABLE_PAGES"] == "false"
     assert "ALPHASIFT_ENABLE_LEDGER" in tr_data["env"]
     assert tr_text.count("persist-credentials: false") >= 2
