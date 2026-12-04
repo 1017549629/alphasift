@@ -1,0 +1,63 @@
+{
+  "market": "cn",
+  "trade_date": "2026-12-03",
+  "status": "probe_ok",
+  "recommendation_allowed": false,
+  "report_path": null,
+  "alpha_version": "0.3.2",
+  "source_commit": "7490a2333058e5c500bfc0d3084e61d97c2b4bb1",
+  "run_id": "47237382803",
+  "run_attempt": "1",
+  "event": "push",
+  "pack_job_result": "success",
+  "snapshot_seconds": 10.25,
+  "snapshot_source": "em_datacenter",
+  "snapshot_quote_date": "2026-12-03",
+  "snapshot_rows": 5578,
+  "missing_fields": [],
+  "valid_snapshot_rows": 5575,
+  "excluded_snapshot_rows": 3,
+  "snapshot_coverage": 0.9989249238487726,
+  "coverage_reference": "2026-12-03 independent KlineShare SH/SZ counts and BSE listing list",
+  "coverage_reference_counts": {
+    "sh": 2318,
+    "sz": 2905,
+    "bj": 358
+  },
+  "venue_counts": {
+    "sz": 2903,
+    "sh": 2315,
+    "bj": 357
+  },
+  "venue_coverage": {
+    "sh": 0.9987057808455565,
+    "sz": 0.9993115318416523,
+    "bj": 0.9972067039106145
+  },
+  "field_missing_counts": {
+    "price": 0,
+    "amount": 2,
+    "change_pct": 0,
+    "total_mv": 0,
+    "circ_mv": 0,
+    "pe_ratio": 0,
+    "pb_ratio": 0,
+    "volume_ratio": 3,
+    "turnover_rate": 0
+  },
+  "benchmark": "CSI 300",
+  "benchmark_source": "sina",
+  "benchmark_latest_date": "2026-12-03",
+  "pack_date": "2026-12-03",
+  "pack_sources": [
+    "yfinance",
+    "snapshot:em_datacenter"
+  ],
+  "pack_codes": 5577,
+  "pack_sessions": 250,
+  "pack_active_codes": 5575,
+  "pack_matching_codes": 5574,
+  "pack_active_coverage": 0.9998206278026905,
+  "generated_at": "2026-12-04T08:42:34+08:00",
+  "record_seconds": 11.97
+}
