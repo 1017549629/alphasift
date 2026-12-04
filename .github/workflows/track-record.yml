@@ -5,7 +5,8 @@ on:
     branches: [main]
     paths: [".github/alphasift-probe"]
   schedule:
-    - cron: "30 10 * * 1-5" # 18:30 Asia/Shanghai
+    - cron: "37 10 * * 1-5" # 18:37 Asia/Shanghai
+    - cron: "7 11 * * 1-5"  # 19:07 Asia/Shanghai
   workflow_dispatch:
     inputs:
       probe:
@@ -32,18 +33,73 @@ env:
   DAILY_SOURCE: sina
 
 jobs:
-  pack:
+  check:
     if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      complete: ${{ steps.complete.outputs.complete }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: track-record
+          persist-credentials: false
+      - name: Check for completed Shanghai session
+        id: complete
+        env:
+          PROBE: ${{ (github.event_name == 'push' && github.event.head_commit.message != 'Run AlphaSift formal close for 2026-12-04') || inputs.probe || false }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          day = datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
+          def read(path):
+              try:
+                  result = json.loads(Path(path).read_text(encoding="utf-8"))
+              except (FileNotFoundError, json.JSONDecodeError):
+                  return {}
+              return result if isinstance(result, dict) else {}
+
+          status = read("data/status.json")
+          report = read(f"data/reports/{day}.json")
+          candidates = read("data/candidates.json")
+          evaluation = read("site/evaluation.json")
+          quality = report.get("deployment_quality")
+          complete = (
+              os.environ["PROBE"] != "true"
+              and status.get("status") == "ready"
+              and status.get("trade_date") == day
+              and status.get("recommendation_allowed") is True
+              and status.get("evaluation_completed") is True
+              and report.get("trade_date") == candidates.get("trade_date") == day
+              and isinstance(quality, dict)
+              and bool(status.get("run_id"))
+              and status["run_id"] == quality.get("run_id") == candidates.get("run_id")
+              and evaluation.get("evaluated_at") == status.get("evaluation_at")
+              and bool(evaluation.get("evaluated_at"))
+          )
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as out:
+              print(f"complete={str(complete).lower()}", file=out)
+          print(f"Shanghai session {day}: already complete={complete}")
+          PY
+
+  pack:
+    needs: check
+    if: needs.check.outputs.complete == 'false'
     uses: ./.github/workflows/data-pack.yml
     with:
       mode: update
       days: "250"
       source: auto
-      probe: ${{ github.event_name == 'push' || inputs.probe || false }}
+      probe: ${{ (github.event_name == 'push' && github.event.head_commit.message != 'Run AlphaSift formal close for 2026-12-04') || inputs.probe || false }}
 
   record:
-    needs: pack
-    if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch && needs.pack.outputs.closed != 'true' }}
+    needs: [check, pack]
+    if: ${{ !cancelled() && needs.check.result == 'success' && needs.check.outputs.complete == 'false' && needs.pack.outputs.closed != 'true' && needs.pack.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -80,7 +136,7 @@ jobs:
         env:
           PACK_RESULT: ${{ needs.pack.result }}
           PACK_TRADE_DATE: ${{ needs.pack.outputs.trade_date }}
-          PROBE: ${{ github.event_name == 'push' || inputs.probe || false }}
+          PROBE: ${{ (github.event_name == 'push' && github.event.head_commit.message != 'Run AlphaSift formal close for 2026-12-04') || inputs.probe || false }}
         run: |
           set -euo pipefail
           day="${PACK_TRADE_DATE:-$(TZ=Asia/Shanghai date +%F)}"
@@ -90,9 +146,14 @@ jobs:
             --trade-date "$day" --pack-job-result "$PACK_RESULT" "${args[@]}"
 
       - name: Evaluate strategy T+N
-        if: steps.report.outcome == 'success' && github.event_name != 'push' && inputs.probe != true
+        id: evaluation
+        if: steps.report.outcome == 'success'
+        env:
+          PROBE: ${{ (github.event_name == 'push' && github.event.head_commit.message != 'Run AlphaSift formal close for 2026-12-04') || inputs.probe || false }}
         continue-on-error: true
-        run: timeout 6m python scripts/track_record.py evaluate --track track --markets cn --pack-dir "$ALPHASIFT_PACK_DIR"
+        run: |
+          if [ "$PROBE" = "true" ]; then exit 0; fi
+          timeout 6m python scripts/track_record.py evaluate --track track --markets cn --pack-dir "$ALPHASIFT_PACK_DIR"
 
       - name: Commit structured output to track-record
         if: ${{ !cancelled() && steps.report.outcome != 'skipped' && env.ALPHASIFT_ENABLE_LEDGER == 'true' }}
@@ -100,7 +161,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPORT_OUTCOME: ${{ steps.report.outcome }}
-          PROBE: ${{ github.event_name == 'push' || inputs.probe || false }}
+          EVALUATION_OUTCOME: ${{ steps.evaluation.outcome }}
+          PROBE: ${{ (github.event_name == 'push' && github.event.head_commit.message != 'Run AlphaSift formal close for 2026-12-04') || inputs.probe || false }}
         run: |
           set -euo pipefail
           if [ "$PROBE" = "true" ]; then
@@ -109,8 +171,25 @@ jobs:
               git add "data/validation/$GITHUB_RUN_ID.report.json"
             fi
           elif [ "$REPORT_OUTCOME" = "success" ]; then
+            if [ "$EVALUATION_OUTCOME" = "success" ]; then
+              python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          status_path = Path("data/status.json")
+          status = json.loads(status_path.read_text(encoding="utf-8"))
+          evaluation = json.loads(Path("site/evaluation.json").read_text(encoding="utf-8"))
+          assert status["status"] == "ready" and status["run_id"] == os.environ["GITHUB_RUN_ID"]
+          assert evaluation["evaluated_at"] and isinstance(evaluation["runs"], dict)
+          status.update(evaluation_completed=True, evaluation_at=evaluation["evaluated_at"])
+          content = json.dumps(status, ensure_ascii=False, indent=2) + "\n"
+          status_path.write_text(content, encoding="utf-8")
+          Path("data/health", status["trade_date"] + ".json").write_text(content, encoding="utf-8")
+          PY
+              git add site/evaluation.json
+            fi
             git add data/
-            if [ -f site/evaluation.json ]; then git add site/evaluation.json; fi
           else
             python - <<'PY'
           import json
@@ -140,3 +219,7 @@ jobs:
           auth_b64=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           printf '::add-mask::%s\n' "$auth_b64"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth_b64}" push origin HEAD:track-record
+
+      - name: Require T+N evaluation to succeed
+        if: steps.evaluation.outcome == 'failure'
+        run: exit 1
