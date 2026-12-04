@@ -44,7 +44,7 @@ from alphasift.jsonutil import atomic_write_strict_json, atomic_write_text, fini
 from alphasift.normalize import safe_bool, safe_text  # noqa: E402
 
 SESSIONS = {"asia": ["cn", "hk", "jp", "kr", "tw", "in"], "us": ["us"]}
-WINDOWS = [5, 10, 20]
+WINDOWS = [1, 3, 5, 10, 20]
 SNAPSHOT_TIMEOUT_SEC = 5 * 60
 SCREEN_TIMEOUT_SEC = 20 * 60
 AI_SCREEN_TIMEOUT_SEC = max(60, safe_int(os.getenv("ALPHASIFT_AI_SCREEN_TIMEOUT_SEC"), default=210))
@@ -395,6 +395,7 @@ def run_session(
     markets: list[str] | None = None,
     ai_track: str = "auto",
     pack_dir: Path | None = None,
+    cn_snapshot: Any | None = None,
 ) -> dict[str, Any]:
     """Screen every strategy of every market in the session; never stop on one failure."""
     runs_dir = track / "data" / "runs"
@@ -468,14 +469,16 @@ def run_session(
 
             started_snapshot = time.monotonic()
             try:
-                market_snapshot = call_with_timeout(
-                    _fetch_market_snapshot,
-                    market,
-                    strats,
-                    config,
-                    timeout_sec=SNAPSHOT_TIMEOUT_SEC,
-                    label=f"snapshot {market}",
-                )
+                market_snapshot = cn_snapshot
+                if market != "cn" or market_snapshot is None:
+                    market_snapshot = call_with_timeout(
+                        _fetch_market_snapshot,
+                        market,
+                        strats,
+                        config,
+                        timeout_sec=SNAPSHOT_TIMEOUT_SEC,
+                        label=f"snapshot {market}",
+                    )
                 if getattr(market_snapshot, "attrs", {}).get("fallback_used"):
                     raise RuntimeError("refusing stale fallback snapshot for track record")
             except TimeoutError:

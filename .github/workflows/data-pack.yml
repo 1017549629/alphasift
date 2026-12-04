@@ -27,29 +27,15 @@ on:
         required: false
         type: string
         default: "auto"
-    secrets:
-      TICKPLUS_API_KEY:
-        required: false
-  workflow_dispatch:
-    inputs:
-      mode:
-        description: "update (incremental with backfill fallback) or backfill (fresh 250d build)"
-        type: choice
-        options: [update, backfill]
-        default: update
-      days:
-        description: "Window length in trading days"
-        required: false
-        default: "250"
+      probe:
+        description: "Use the latest confirmed settled session for a smoke test"
+        type: boolean
+        default: false
+    outputs:
       trade_date:
-        description: "Optional target trade date (YYYY-MM-DD)"
-        required: false
-        default: ""
-      source:
-        description: "Historical source (auto, yfinance, baostock, daily)"
-        type: choice
-        options: [auto, yfinance, baostock, daily]
-        default: auto
+        value: ${{ jobs.publish-pack.outputs.trade_date }}
+      closed:
+        value: ${{ jobs.publish-pack.outputs.closed }}
 
 permissions:
   contents: read
@@ -64,7 +50,11 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: read
+    outputs:
+      trade_date: ${{ steps.session.outputs.trade_date }}
+      closed: ${{ steps.session.outputs.closed }}
     env:
+      SNAPSHOT_SOURCE_PRIORITY: em_datacenter
       ALPHASIFT_PACK_DIR: ${{ github.workspace }}/pack
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -75,9 +65,42 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install
-        run: python -m pip install -e .
+        run: python -m pip install -e . akshare==1.20.73
+
+      - name: Resolve Shanghai trading session
+        id: session
+        env:
+          INPUT_TRADE_DATE: ${{ inputs.trade_date }}
+          PROBE: ${{ inputs.probe || false }}
+        run: |
+          timeout 45s python - <<'PY'
+          import os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          import akshare as ak
+
+          now = datetime.now(ZoneInfo("Asia/Shanghai"))
+          today = now.date().isoformat()
+          calendar = sorted(ak.calendar_trade_date_hist_sina()["trade_date"].astype(str))
+          if not calendar or calendar[-1] < today:
+              raise SystemExit("Trading calendar does not extend to the current date")
+          probe = os.environ["PROBE"] == "true"
+          day = os.environ.get("INPUT_TRADE_DATE") or today
+          earliest_today = now.hour >= 16
+          if probe:
+              day = max(d for d in calendar if d < today or (d == today and earliest_today))
+          closed = not probe and today not in calendar
+          if not (probe or closed or earliest_today):
+              raise SystemExit("Today's data pack starts after 16:00 Beijing. Use probe for a pre-close test.")
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as out:
+              print(f"trade_date={day}", f"closed={str(closed).lower()}", sep="\n", file=out)
+          print(f"China trading day={day}; calendar_closed={closed}; probe={probe}")
+          PY
 
       - name: Restore and save CN daily pack in private Actions cache
+        if: steps.session.outputs.closed != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ env.ALPHASIFT_PACK_DIR }}
@@ -86,12 +109,12 @@ jobs:
             cn-daily-pack-
 
       - name: Build or update CN daily pack
+        if: steps.session.outputs.closed != 'true'
         env:
-          TICKPLUS_API_KEY: ${{ secrets.TICKPLUS_API_KEY }}
           INPUT_MODE: ${{ inputs.mode || 'update' }}
           INPUT_DAYS: ${{ inputs.days || '250' }}
           INPUT_SOURCE: ${{ inputs.source || 'auto' }}
-          INPUT_TRADE_DATE: ${{ inputs.trade_date || '' }}
+          INPUT_TRADE_DATE: ${{ steps.session.outputs.trade_date }}
         run: |
           set -euo pipefail
           mode="$INPUT_MODE"
@@ -106,9 +129,10 @@ jobs:
             extra_args+=(--trade-date "$trade_date")
           fi
           python scripts/build_pack.py "$mode" "${extra_args[@]}"
-          rm -rf "$ALPHASIFT_PACK_DIR/.backfill"
+
           doc_args=(--pack-dir "$ALPHASIFT_PACK_DIR" --explain --strict-pack)
           if [ -n "$trade_date" ]; then
             doc_args+=(--trade-date "$trade_date" --require-fresh)
           fi
           alphasift doctor radar "${doc_args[@]}"
+          rm -rf "$ALPHASIFT_PACK_DIR/.backfill"
