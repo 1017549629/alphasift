@@ -105,6 +105,9 @@ jobs:
           set -euo pipefail
           if [ "$PROBE" = "true" ]; then
             git add "data/validation/$GITHUB_RUN_ID.json"
+            if [ -f "data/validation/$GITHUB_RUN_ID.report.json" ]; then
+              git add "data/validation/$GITHUB_RUN_ID.report.json"
+            fi
           elif [ "$REPORT_OUTCOME" = "success" ]; then
             git add data/
             if [ -f site/evaluation.json ]; then git add site/evaluation.json; fi
@@ -128,6 +131,7 @@ jobs:
               ), indent=2) + "\n")
           PY
             git add data/status.json
+            if [ -d data/health ]; then git add data/health/; fi
           fi
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"

@@ -137,15 +137,46 @@ def main() -> int:
             raise ValueError("CSI 300 daily session date does not match")
         if args.pack_job_result != "success":
             raise ValueError(f"Native data-pack job result: {args.pack_job_result}")
-        _, matched = checked_pack(args.pack_dir, snapshot, day, quality)
+        pack, matched = checked_pack(args.pack_dir, snapshot, day, quality)
+        screened_snapshot = snapshot[snapshot["code"].isin(matched)]
         if args.probe:
+            from alphasift.daily_report import build_daily_report
+            from alphasift.pipeline import screen
+
+            results = [
+                screen(strategy, market="cn", use_llm=False, snapshot_df=screened_snapshot,
+                       allow_snapshot_refetch=False, daily_pack=pack)
+                for strategy in strategies_for("cn")
+            ]
+            report = build_daily_report(
+                pack, trade_date=day, expected_trade_date=day, allow_stale_pack=False,
+                strategy_runs=results, include_announcements=False, include_news=False,
+                ai_brief_mode="off", detail_url="",
+            )
+            if report.get("trade_date") != day or report.get("pack_is_stale") is not False:
+                raise ValueError("Diagnostic report freshness check failed")
+            quality["strategies"] = [
+                dict(strategy=r.strategy, picks=len(r.picks), degradation=r.degradation)
+                for r in results
+            ]
+            quality["diagnostic_report_path"] = (
+                f"data/validation/{run_id}.report.json"
+            )
+            report["diagnostic"] = True
+            report["recommendation_allowed"] = False
+            report["candidate_origin"] = "alphasift_rules_diagnostic"
+            report["deployment_trade_date"] = day
+            report["deployment_snapshot_source"] = quality["snapshot_source"]
+            report["deployment_pack_sources"] = quality["pack_sources"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            atomic_write_strict_json(args.track / quality["diagnostic_report_path"], report, indent=2)
             quality["status"] = "probe_ok"
             return 0
         now = datetime.now(TZ)
         if now.date().isoformat() != day or now.hour < 16:
             raise ValueError("Live ledger requires the current Shanghai date after 16:00")
         log = run_session("asia", args.track, markets=["cn"], ai_track="off",
-                          pack_dir=args.pack_dir, cn_snapshot=snapshot[snapshot["code"].isin(matched)])
+                          pack_dir=args.pack_dir, cn_snapshot=screened_snapshot)
         quality["strategies"] = log["entries"]
         runs = [r for r in load_runs(args.track) if r["market"] == "cn" and r["date"] == day
                 and r.get("track", "rules") == "rules"]
@@ -197,6 +228,10 @@ def main() -> int:
         return 1
     finally:
         write_status(path, quality, started)
+        if not args.probe:
+            history = args.track / "data/health" / f"{day}.json"
+            history.parent.mkdir(parents=True, exist_ok=True)
+            atomic_write_strict_json(history, quality, indent=2)
 
 
 if __name__ == "__main__":
