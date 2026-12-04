@@ -1,0 +1,213 @@
+{
+  "trade_date": "2026-12-04",
+  "generated_at": "2026-12-04T21:36:14+08:00",
+  "snapshot_source": "em_datacenter",
+  "pack_sources": [
+    "yfinance",
+    "snapshot:em_datacenter"
+  ],
+  "run_id": "47345053018",
+  "origin": "alphasift_rules",
+  "candidates": [
+    {
+      "code": "002011",
+      "name": "盾安环境",
+      "price": 12.52,
+      "strategy": "balanced_alpha",
+      "rank": 1,
+      "reason": ""
+    },
+    {
+      "code": "002555",
+      "name": "三七互娱",
+      "price": 13.84,
+      "strategy": "balanced_alpha",
+      "rank": 2,
+      "reason": ""
+    },
+    {
+      "code": "001287",
+      "name": "中电港",
+      "price": 19.51,
+      "strategy": "balanced_alpha",
+      "rank": 3,
+      "reason": ""
+    },
+    {
+      "code": "688169",
+      "name": "石头科技",
+      "price": 148.86,
+      "strategy": "balanced_alpha",
+      "rank": 4,
+      "reason": ""
+    },
+    {
+      "code": "603160",
+      "name": "汇顶科技",
+      "price": 54.06,
+      "strategy": "balanced_alpha",
+      "rank": 5,
+      "reason": ""
+    },
+    {
+      "code": "601166",
+      "name": "兴业银行",
+      "price": 19.5,
+      "strategy": "blue_chip_income",
+      "rank": 1,
+      "reason": ""
+    },
+    {
+      "code": "601668",
+      "name": "中国建筑",
+      "price": 4.62,
+      "strategy": "blue_chip_income",
+      "rank": 2,
+      "reason": ""
+    },
+    {
+      "code": "600938",
+      "name": "中国海油",
+      "price": 29.96,
+      "strategy": "blue_chip_income",
+      "rank": 3,
+      "reason": ""
+    },
+    {
+      "code": "000651",
+      "name": "格力电器",
+      "price": 40.6,
+      "strategy": "blue_chip_income",
+      "rank": 4,
+      "reason": ""
+    },
+    {
+      "code": "600941",
+      "name": "中国移动",
+      "price": 103.51,
+      "strategy": "blue_chip_income",
+      "rank": 5,
+      "reason": ""
+    },
+    {
+      "code": "600570",
+      "name": "恒生电子",
+      "price": 21.48,
+      "strategy": "capital_heat",
+      "rank": 1,
+      "reason": ""
+    },
+    {
+      "code": "002432",
+      "name": "九安医疗",
+      "price": 51.13,
+      "strategy": "capital_heat",
+      "rank": 2,
+      "reason": ""
+    },
+    {
+      "code": "000997",
+      "name": "新大陆",
+      "price": 17.68,
+      "strategy": "capital_heat",
+      "rank": 3,
+      "reason": ""
+    },
+    {
+      "code": "603501",
+      "name": "豪威集团",
+      "price": 85.92,
+      "strategy": "capital_heat",
+      "rank": 4,
+      "reason": ""
+    },
+    {
+      "code": "688122",
+      "name": "西部超导",
+      "price": 45.85,
+      "strategy": "capital_heat",
+      "rank": 5,
+      "reason": ""
+    },
+    {
+      "code": "601117",
+      "name": "中国化学",
+      "price": 7.0,
+      "strategy": "dual_low",
+      "rank": 1,
+      "reason": ""
+    },
+    {
+      "code": "601997",
+      "name": "贵阳银行",
+      "price": 5.81,
+      "strategy": "dual_low",
+      "rank": 2,
+      "reason": ""
+    },
+    {
+      "code": "600741",
+      "name": "华域汽车",
+      "price": 15.05,
+      "strategy": "dual_low",
+      "rank": 3,
+      "reason": ""
+    },
+    {
+      "code": "601233",
+      "name": "桐昆股份",
+      "price": 18.45,
+      "strategy": "dual_low",
+      "rank": 4,
+      "reason": ""
+    },
+    {
+      "code": "601607",
+      "name": "上海医药",
+      "price": 15.85,
+      "strategy": "dual_low",
+      "rank": 5,
+      "reason": ""
+    },
+    {
+      "code": "603799",
+      "name": "华友钴业",
+      "price": 32.9,
+      "strategy": "oversold_reversal",
+      "rank": 1,
+      "reason": ""
+    },
+    {
+      "code": "002048",
+      "name": "宁波华翔",
+      "price": 18.17,
+      "strategy": "oversold_reversal",
+      "rank": 2,
+      "reason": ""
+    },
+    {
+      "code": "000977",
+      "name": "浪潮信息",
+      "price": 48.66,
+      "strategy": "oversold_reversal",
+      "rank": 3,
+      "reason": ""
+    },
+    {
+      "code": "600875",
+      "name": "东方电气",
+      "price": 20.05,
+      "strategy": "oversold_reversal",
+      "rank": 4,
+      "reason": ""
+    },
+    {
+      "code": "002602",
+      "name": "世纪华通",
+      "price": 10.5,
+      "strategy": "oversold_reversal",
+      "rank": 5,
+      "reason": ""
+    }
+  ]
+}
