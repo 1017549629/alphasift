@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from alphasift.jsonutil import atomic_write_strict_json
+from alphasift.jsonutil import atomic_write_strict_json, dumps_strict_json
 from alphasift.pack import load_pack
 from alphasift.snapshot import fetch_cn_snapshot
 from scripts.track_record import _latest_benchmark_date, load_runs, run_session, strategies_for
@@ -107,7 +107,7 @@ def write_status(path: Path, quality: dict, started: float) -> None:
     quality["record_seconds"] = round(time.monotonic() - started, 2)
     path.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_strict_json(path, quality, indent=2)
-    print(json.dumps(quality, ensure_ascii=False), flush=True)
+    print(dumps_strict_json(quality, indent=None), flush=True)
 
 
 def main() -> int:
@@ -186,7 +186,8 @@ def main() -> int:
         subprocess.run(
             ["alphasift", "daily-report", "--pack-dir", str(args.pack_dir),
              "--runs-dir", str(args.track / "data/runs"), "--expected-trade-date", day,
-             "--ai-brief", "off", "--no-news", "--no-announcements", "--output-json", str(output)],
+             "--ai-brief", "off", "--no-news", "--no-announcements", "--detail-url", "",
+             "--output-json", str(output)],
             check=True, timeout=240,
         )
         report = json.loads(output.read_text(encoding="utf-8"))
