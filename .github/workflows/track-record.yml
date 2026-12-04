@@ -1,6 +1,9 @@
 name: Track record
 
 on:
+  push:
+    branches: [main]
+    paths: [".github/alphasift-probe"]
   schedule:
     - cron: "30 10 * * 1-5" # 18:30 Asia/Shanghai
   workflow_dispatch:
@@ -36,7 +39,7 @@ jobs:
       mode: update
       days: "250"
       source: auto
-      probe: ${{ inputs.probe || false }}
+      probe: ${{ github.event_name == 'push' || inputs.probe || false }}
 
   record:
     needs: pack
@@ -77,7 +80,7 @@ jobs:
         env:
           PACK_RESULT: ${{ needs.pack.result }}
           PACK_TRADE_DATE: ${{ needs.pack.outputs.trade_date }}
-          PROBE: ${{ inputs.probe || false }}
+          PROBE: ${{ github.event_name == 'push' || inputs.probe || false }}
         run: |
           set -euo pipefail
           day="${PACK_TRADE_DATE:-$(TZ=Asia/Shanghai date +%F)}"
@@ -87,7 +90,7 @@ jobs:
             --trade-date "$day" --pack-job-result "$PACK_RESULT" "${args[@]}"
 
       - name: Evaluate strategy T+N
-        if: steps.report.outcome == 'success' && inputs.probe != true
+        if: steps.report.outcome == 'success' && github.event_name != 'push' && inputs.probe != true
         continue-on-error: true
         run: timeout 6m python scripts/track_record.py evaluate --track track --markets cn --pack-dir "$ALPHASIFT_PACK_DIR"
 
@@ -97,7 +100,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPORT_OUTCOME: ${{ steps.report.outcome }}
-          PROBE: ${{ inputs.probe || false }}
+          PROBE: ${{ github.event_name == 'push' || inputs.probe || false }}
         run: |
           set -euo pipefail
           if [ "$PROBE" = "true" ]; then

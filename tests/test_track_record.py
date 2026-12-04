@@ -166,7 +166,7 @@ def test_evaluate_markets_reuses_benchmark_paths_and_self_heals_missing_benchmar
     seen_cache_ids.clear()
     bench_ok["value"] = True
     second = track_record.evaluate_markets(tmp_path, ["cn"])
-    assert len(seen_cache_ids) == 9  # all 3 incomplete runs re-evaluated
+    assert len(seen_cache_ids) == 3 * len(track_record.WINDOWS)
     assert all(second["runs"][rid]["final"] is True for rid in ("r1", "r2", "r_healed"))
 
     seen_cache_ids.clear()
