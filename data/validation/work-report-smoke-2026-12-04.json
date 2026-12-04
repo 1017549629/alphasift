@@ -1,0 +1,77 @@
+{
+  "object": "DailyReport",
+  "schema_version": 1,
+  "trade_date": "2026-12-03",
+  "generated_at": "2026-12-04T00:50:46.997585+00:00",
+  "recommendation_allowed": false,
+  "status": "work_sample_probe",
+  "sample_codes": 8,
+  "sample_sessions": 250,
+  "snapshot_source": "em_datacenter",
+  "pack_sources": [
+    "sina+tencent",
+    "snapshot:em_datacenter"
+  ],
+  "strategy_count": 10,
+  "pattern_count": 9,
+  "strategy_checks": {
+    "balanced_alpha": {
+      "picks": 0,
+      "notes": [
+        "No candidates after hard filter"
+      ]
+    },
+    "blue_chip_income": {
+      "picks": 1,
+      "notes": []
+    },
+    "capital_heat": {
+      "picks": 0,
+      "notes": [
+        "No candidates after hard filter"
+      ]
+    },
+    "dual_low": {
+      "picks": 0,
+      "notes": [
+        "No candidates after hard filter"
+      ]
+    },
+    "low_volatility_quality": {
+      "picks": 0,
+      "notes": [
+        "No candidates after hard filter"
+      ]
+    },
+    "momentum_quality": {
+      "picks": 0,
+      "notes": [
+        "No candidates after daily hard filter"
+      ]
+    },
+    "oversold_reversal": {
+      "picks": 0,
+      "notes": [
+        "No candidates after hard filter"
+      ]
+    },
+    "quality_value": {
+      "picks": 0,
+      "notes": [
+        "No candidates after hard filter"
+      ]
+    },
+    "shrink_pullback": {
+      "picks": 0,
+      "notes": [
+        "No candidates after daily hard filter"
+      ]
+    },
+    "volume_breakout": {
+      "picks": 0,
+      "notes": [
+        "No candidates after hard filter"
+      ]
+    }
+  }
+}
