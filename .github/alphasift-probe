@@ -2,4 +2,4 @@
 2026-12-04: verify native strategies and structured report using the warmed cache.
 2026-12-04: start the report smoke test on the verified deployment revision.
 
-2026-12-04: manual formal close run requested after the missed schedule.
+2026-12-04: formally recorded the missed session and verified its completed-session guard.
