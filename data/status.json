@@ -6,17 +6,17 @@
   "report_path": null,
   "alpha_version": "0.3.2",
   "source_commit": "2958f465c22c368583d2f4cdbc24af1c9b9918d6",
-  "run_id": "48445233231",
+  "run_id": "48448520891",
   "run_attempt": "1",
   "event": "schedule",
   "pack_job_result": "failure",
-  "snapshot_seconds": 11.45,
+  "snapshot_seconds": 21.91,
   "snapshot_source": "em_datacenter",
-  "snapshot_quote_date": null,
-  "snapshot_rows": 0,
+  "snapshot_quote_date": "2026-12-09",
+  "snapshot_rows": 5449,
   "missing_fields": [],
   "valid_snapshot_rows": 0,
-  "excluded_snapshot_rows": 0,
+  "excluded_snapshot_rows": 5449,
   "snapshot_coverage": 0.0,
   "coverage_reference": "2026-12-03 independent KlineShare SH/SZ counts and BSE listing list",
   "coverage_reference_counts": {
@@ -38,11 +38,11 @@
     "circ_mv": 0,
     "pe_ratio": 0,
     "pb_ratio": 0,
-    "volume_ratio": 0,
+    "volume_ratio": 3,
     "turnover_rate": 0
   },
   "candidates_path": null,
   "reason": "Snapshot date or per-venue coverage below threshold",
-  "generated_at": "2026-12-10T09:05:29+08:00",
-  "record_seconds": 11.45
+  "generated_at": "2026-12-10T09:28:41+08:00",
+  "record_seconds": 21.92
 }
