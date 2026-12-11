@@ -1,0 +1,48 @@
+{
+  "market": "cn",
+  "trade_date": "2026-12-11",
+  "status": "blocked",
+  "recommendation_allowed": false,
+  "report_path": null,
+  "alpha_version": "0.3.2",
+  "source_commit": "2958f465c22c368583d2f4cdbc24af1c9b9918d6",
+  "run_id": "48708290075",
+  "run_attempt": "1",
+  "event": "schedule",
+  "pack_job_result": "failure",
+  "snapshot_seconds": 10.1,
+  "snapshot_source": "em_datacenter",
+  "snapshot_quote_date": "2026-12-10",
+  "snapshot_rows": 5579,
+  "missing_fields": [],
+  "valid_snapshot_rows": 0,
+  "excluded_snapshot_rows": 5579,
+  "snapshot_coverage": 0.0,
+  "coverage_reference": "2026-12-03 independent KlineShare SH/SZ counts and BSE listing list",
+  "coverage_reference_counts": {
+    "sh": 2318,
+    "sz": 2905,
+    "bj": 358
+  },
+  "venue_counts": {},
+  "venue_coverage": {
+    "sh": 0.0,
+    "sz": 0.0,
+    "bj": 0.0
+  },
+  "field_missing_counts": {
+    "price": 0,
+    "amount": 0,
+    "change_pct": 0,
+    "total_mv": 0,
+    "circ_mv": 0,
+    "pe_ratio": 1,
+    "pb_ratio": 1,
+    "volume_ratio": 1,
+    "turnover_rate": 0
+  },
+  "candidates_path": null,
+  "reason": "Snapshot date or per-venue coverage below threshold",
+  "generated_at": "2026-12-11T11:47:37+08:00",
+  "record_seconds": 10.11
+}
