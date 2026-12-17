@@ -1,22 +1,22 @@
 {
   "market": "cn",
-  "trade_date": "2026-12-17",
+  "trade_date": "2026-12-18",
   "status": "blocked",
   "recommendation_allowed": false,
   "report_path": null,
   "alpha_version": "0.3.2",
   "source_commit": "2958f465c22c368583d2f4cdbc24af1c9b9918d6",
-  "run_id": "49894498028",
+  "run_id": "50106175958",
   "run_attempt": "1",
   "event": "schedule",
   "pack_job_result": "failure",
-  "snapshot_seconds": 10.69,
+  "snapshot_seconds": 10.8,
   "snapshot_source": "em_datacenter",
-  "snapshot_quote_date": "2026-12-16",
-  "snapshot_rows": 5577,
+  "snapshot_quote_date": "2026-12-17",
+  "snapshot_rows": 5578,
   "missing_fields": [],
   "valid_snapshot_rows": 0,
-  "excluded_snapshot_rows": 5577,
+  "excluded_snapshot_rows": 5578,
   "snapshot_coverage": 0.0,
   "coverage_reference": "2026-12-03 independent KlineShare SH/SZ counts and BSE listing list",
   "coverage_reference_counts": {
@@ -43,6 +43,6 @@
   },
   "candidates_path": null,
   "reason": "Snapshot date or per-venue coverage below threshold",
-  "generated_at": "2026-12-17T04:16:19+08:00",
-  "record_seconds": 10.7
+  "generated_at": "2026-12-18T00:52:34+08:00",
+  "record_seconds": 10.81
 }
