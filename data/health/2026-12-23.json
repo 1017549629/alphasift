@@ -6,11 +6,11 @@
   "report_path": null,
   "alpha_version": "0.3.2",
   "source_commit": "2958f465c22c368583d2f4cdbc24af1c9b9918d6",
-  "run_id": "51125523037",
+  "run_id": "51129338278",
   "run_attempt": "1",
   "event": "schedule",
   "pack_job_result": "failure",
-  "snapshot_seconds": 20.46,
+  "snapshot_seconds": 13.69,
   "snapshot_source": "em_datacenter",
   "snapshot_quote_date": "2026-12-22",
   "snapshot_rows": 5576,
@@ -43,6 +43,6 @@
   },
   "candidates_path": null,
   "reason": "Snapshot date or per-venue coverage below threshold",
-  "generated_at": "2026-12-23T01:40:46+08:00",
-  "record_seconds": 20.48
+  "generated_at": "2026-12-23T01:57:53+08:00",
+  "record_seconds": 13.7
 }
