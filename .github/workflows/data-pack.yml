@@ -81,19 +81,12 @@ jobs:
 
           import akshare as ak
 
-          now = datetime.now(ZoneInfo("Asia/Shanghai"))
-          today = now.date().isoformat()
-          calendar = sorted(ak.calendar_trade_date_hist_sina()["trade_date"].astype(str))
-          if not calendar or calendar[-1] < today:
-              raise SystemExit("Trading calendar does not extend to the current date")
+          from scripts.cn_session import resolve
+          day, _ = resolve(datetime.now(ZoneInfo("Asia/Shanghai")), ak.calendar_trade_date_hist_sina()["trade_date"])
+          if os.environ.get("INPUT_TRADE_DATE") not in ("", day):
+              raise SystemExit("Session changed while waiting for pack; retry the workflow")
+          closed = False
           probe = os.environ["PROBE"] == "true"
-          day = os.environ.get("INPUT_TRADE_DATE") or today
-          earliest_today = now.hour >= 16
-          if probe:
-              day = max(d for d in calendar if d < today or (d == today and earliest_today))
-          closed = not probe and today not in calendar
-          if not (probe or closed or earliest_today):
-              raise SystemExit("Today's data pack starts after 16:00 Beijing. Use probe for a pre-close test.")
           with Path(os.environ["GITHUB_OUTPUT"]).open("a") as out:
               print(f"trade_date={day}", f"closed={str(closed).lower()}", sep="\n", file=out)
           print(f"China trading day={day}; calendar_closed={closed}; probe={probe}")

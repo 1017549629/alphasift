@@ -3,10 +3,11 @@ name: Track record
 on:
   push:
     branches: [main]
-    paths: [".github/alphasift-probe"]
+    paths: [".github/alphasift-probe", ".github/alphasift-recover"]
   schedule:
     - cron: "37 10 * * 1-5" # 18:37 Asia/Shanghai
     - cron: "7 11 * * 1-5"  # 19:07 Asia/Shanghai
+    - cron: "30 8 * * 1-5"  # evaluate prior published runs independently
   workflow_dispatch:
     inputs:
       probe:
@@ -36,75 +37,53 @@ jobs:
   check:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     outputs:
-      complete: ${{ steps.complete.outputs.complete }}
+      day: ${{ steps.complete.outputs.day }}
+      deadline: ${{ steps.complete.outputs.deadline }}
+      mode: ${{ steps.complete.outputs.mode }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: track-record
           persist-credentials: false
-      - name: Check for completed Shanghai session
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: track-record
+          path: track
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install akshare==1.20.73
+      - name: Resolve session and check existing publication
         id: complete
         env:
-          PROBE: ${{ github.event_name == 'push' || inputs.probe || false }}
-          TRIGGER_CRON: ${{ github.event.schedule || '' }}
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          from datetime import datetime
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
-
-          day = datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
-          def read(path):
-              try:
-                  result = json.loads(Path(path).read_text(encoding="utf-8"))
-              except (FileNotFoundError, json.JSONDecodeError):
-                  return {}
-              return result if isinstance(result, dict) else {}
-
-          status = read("data/status.json")
-          report = read(f"data/reports/{day}.json")
-          candidates = read("data/candidates.json")
-          evaluation = read("site/evaluation.json")
-          quality = report.get("deployment_quality")
-          complete = (
-              os.environ["PROBE"] != "true"
-              and status.get("status") == "ready"
-              and status.get("trade_date") == day
-              and status.get("recommendation_allowed") is True
-              and status.get("evaluation_completed") is True
-              and report.get("trade_date") == candidates.get("trade_date") == day
-              and isinstance(quality, dict)
-              and bool(status.get("run_id"))
-              and status["run_id"] == quality.get("run_id") == candidates.get("run_id")
-              and evaluation.get("evaluated_at") == status.get("evaluation_at")
-              and bool(evaluation.get("evaluated_at"))
-          )
-          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as out:
-              print(f"complete={str(complete).lower()}", file=out)
-          print(f"Shanghai session {day}: already complete={complete}")
-          if os.environ["TRIGGER_CRON"]:
-              print("Schedule:", os.environ["TRIGGER_CRON"])
-          PY
+          PROBE: >-
+            ${{ (github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'ops: recover CN ') && !startsWith(github.event.head_commit.message, 'ops: evaluate CN ')) || inputs.probe || false }}
+          EVAL_ONLY: >-
+            ${{ github.event.schedule == '30 8 * * 1-5' || startsWith(github.event.head_commit.message, 'ops: evaluate CN ') }}
+        run: timeout 90s python -m scripts.cn_session
 
   pack:
     needs: check
-    if: needs.check.outputs.complete == 'false'
+    if: needs.check.outputs.mode != 'skip'
     uses: ./.github/workflows/data-pack.yml
     with:
+      trade_date: ${{ needs.check.outputs.day }}
       mode: update
       days: "250"
       source: auto
-      probe: ${{ github.event_name == 'push' || inputs.probe || false }}
+      probe: ${{ needs.check.outputs.mode == 'probe' }}
 
   record:
     needs: [check, pack]
-    if: ${{ !cancelled() && needs.check.result == 'success' && needs.check.outputs.complete == 'false' && needs.pack.outputs.closed != 'true' && needs.pack.result != 'skipped' }}
+    if: ${{ !cancelled() && needs.check.result == 'success' && needs.check.outputs.mode != 'skip' && needs.pack.outputs.closed != 'true' && needs.pack.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      CN_DAY: ${{ needs.check.outputs.day }}
+      CN_DEADLINE: ${{ needs.check.outputs.deadline }}
+      CN_MODE: ${{ needs.check.outputs.mode }}
     permissions:
       contents: write
     steps:
@@ -128,21 +107,23 @@ jobs:
           key: track-state-${{ github.run_id }}
           restore-keys: track-state-
       - name: Restore CN data pack
+        id: restore_pack
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ env.ALPHASIFT_PACK_DIR }}
           key: cn-daily-pack-${{ github.run_id }}
-          restore-keys: cn-daily-pack-
+          fail-on-cache-miss: true
 
       - name: Verify data and generate native CN report
         id: report
+        if: ${{ !cancelled() && needs.pack.result == 'success' && steps.restore_pack.outcome == 'success' && needs.check.outputs.mode != 'evaluate' }}
         env:
           PACK_RESULT: ${{ needs.pack.result }}
           PACK_TRADE_DATE: ${{ needs.pack.outputs.trade_date }}
-          PROBE: ${{ github.event_name == 'push' || inputs.probe || false }}
+          PROBE: ${{ needs.check.outputs.mode == 'probe' }}
         run: |
           set -euo pipefail
-          day="${PACK_TRADE_DATE:-$(TZ=Asia/Shanghai date +%F)}"
+          day="$CN_DAY"
           args=()
           if [ "$PROBE" = "true" ]; then args+=(--probe); fi
           timeout 13m python -m scripts.cn_close --track track --pack-dir "$ALPHASIFT_PACK_DIR" \
@@ -150,44 +131,40 @@ jobs:
 
       - name: Evaluate strategy T+N
         id: evaluation
-        if: steps.report.outcome == 'success' && github.event_name != 'push' && inputs.probe != true
+        if: ${{ !cancelled() && steps.restore_pack.outcome == 'success' && needs.pack.result == 'success' && (needs.check.outputs.mode == 'evaluate' || steps.report.outcome == 'success' && needs.check.outputs.mode == 'publish') }}
         continue-on-error: true
-        run: timeout 6m python scripts/track_record.py evaluate --track track --markets cn --pack-dir "$ALPHASIFT_PACK_DIR"
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from alphasift.pack import load_pack
+          if load_pack(Path(os.environ["ALPHASIFT_PACK_DIR"])).trade_date != os.environ["CN_DAY"]:
+              raise ValueError("Unexpected evaluation pack date")
+          PY
+          timeout 6m python scripts/track_record.py evaluate --track track --markets cn --pack-dir "$ALPHASIFT_PACK_DIR"
 
       - name: Commit structured output to track-record
-        if: ${{ !cancelled() && steps.report.outcome != 'skipped' && env.ALPHASIFT_ENABLE_LEDGER == 'true' }}
+        if: ${{ !cancelled() && (steps.report.outcome != 'skipped' || steps.evaluation.outcome == 'success') && env.ALPHASIFT_ENABLE_LEDGER == 'true' }}
         working-directory: track
         env:
           GH_TOKEN: ${{ github.token }}
           REPORT_OUTCOME: ${{ steps.report.outcome }}
           EVALUATION_OUTCOME: ${{ steps.evaluation.outcome }}
-          PROBE: ${{ github.event_name == 'push' || inputs.probe || false }}
+          PROBE: ${{ needs.check.outputs.mode == 'probe' }}
         run: |
           set -euo pipefail
-          if [ "$PROBE" = "true" ]; then
-            git add "data/validation/$GITHUB_RUN_ID.json"
-            if [ -f "data/validation/$GITHUB_RUN_ID.report.json" ]; then
-              git add "data/validation/$GITHUB_RUN_ID.report.json"
-            fi
-          elif [ "$REPORT_OUTCOME" = "success" ]; then
-            if [ "$EVALUATION_OUTCOME" = "success" ]; then
-              python - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-
-          status_path = Path("data/status.json")
-          status = json.loads(status_path.read_text(encoding="utf-8"))
-          evaluation = json.loads(Path("site/evaluation.json").read_text(encoding="utf-8"))
-          assert status["status"] == "ready" and status["run_id"] == os.environ["GITHUB_RUN_ID"]
-          assert evaluation["evaluated_at"] and isinstance(evaluation["runs"], dict)
-          status.update(evaluation_completed=True, evaluation_at=evaluation["evaluated_at"])
-          content = json.dumps(status, ensure_ascii=False, indent=2) + "\n"
-          status_path.write_text(content, encoding="utf-8")
-          Path("data/health", status["trade_date"] + ".json").write_text(content, encoding="utf-8")
-          PY
-              git add site/evaluation.json
-            fi
+          if [ "$CN_MODE" = publish ] && [ "$REPORT_OUTCOME" = success ]; then
+            PYTHONPATH=.. python -c 'import os; from scripts.cn_session import require_live, datetime, TZ; require_live(os.environ["CN_DAY"], os.environ["CN_DEADLINE"], datetime.now(TZ))'
+          fi
+          if [ "$EVALUATION_OUTCOME" = success ]; then
+            PYTHONPATH=.. python -m scripts.cn_finalize
+            git add site/evaluation.json
+          fi
+          if [ "$CN_MODE" = evaluate ]; then
+            git add data/status.json data/health/
+          elif [ "$PROBE" = "true" ]; then
+            git add data/validation/
+          elif [ "$REPORT_OUTCOME" = success ]; then
             git add data/
           else
             python - <<'PY'
@@ -202,7 +179,7 @@ jobs:
           if status.get("run_id") != os.environ["GITHUB_RUN_ID"] or status.get("run_attempt") != os.environ["GITHUB_RUN_ATTEMPT"]:
               now = datetime.now(ZoneInfo("Asia/Shanghai"))
               path.write_text(json.dumps(dict(
-                  market="cn", trade_date=now.date().isoformat(), generated_at=now.isoformat(),
+                  market="cn", trade_date=os.environ["CN_DAY"], generated_at=now.isoformat(),
                   status="blocked", recommendation_allowed=False, report_path=None,
                   run_id=os.environ["GITHUB_RUN_ID"], run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],
                   reason="Report step timed out or exited before writing a status"
@@ -214,11 +191,14 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "track: CN $(TZ=Asia/Shanghai date +%F) run $GITHUB_RUN_ID"
+          git commit -qm "track: CN $CN_DAY run $GITHUB_RUN_ID"
           auth_b64=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           printf '::add-mask::%s\n' "$auth_b64"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth_b64}" push origin HEAD:track-record
 
+      - name: Require usable data pack
+        if: ${{ !cancelled() && needs.pack.result != 'success' }}
+        run: exit 1
       - name: Require T+N evaluation to succeed
         if: steps.evaluation.outcome == 'failure'
         run: exit 1

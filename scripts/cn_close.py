@@ -173,8 +173,12 @@ def main() -> int:
             quality["status"] = "probe_ok"
             return 0
         now = datetime.now(TZ)
-        if now.date().isoformat() != day or now.hour < 16:
-            raise ValueError("Live ledger requires the current Shanghai date after 16:00")
+        from scripts.cn_session import require_live
+        from scripts.track_record import session_date
+        deadline = os.environ.get("CN_DEADLINE", day + "T23:59:59.999999+08:00")
+        require_live(day, deadline, now)
+        if session_date("cn", now.isoformat()) != day:
+            raise ValueError("Native strategy session differs from the validated CN session")
         log = run_session("asia", args.track, markets=["cn"], ai_track="off",
                           pack_dir=args.pack_dir, cn_snapshot=screened_snapshot)
         quality["strategies"] = log["entries"]
@@ -208,6 +212,7 @@ def main() -> int:
                     "strategy": run["strategy"], "rank": pick.get("rank"),
                     "reason": str(pick.get("ranking_reason") or "")[:160],
                 })
+        require_live(day, deadline, datetime.now(TZ))
         quality.update(status="ready", recommendation_allowed=True, report_path=REPORT_PATH,
                        candidates_path=CANDIDATES_PATH, candidate_rows=len(candidates))
         atomic_write_strict_json(args.track / CANDIDATES_PATH, {
