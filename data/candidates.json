@@ -1,50 +1,50 @@
 {
-  "trade_date": "2026-12-15",
-  "generated_at": "2026-12-15T16:41:44+08:00",
+  "trade_date": "2026-12-28",
+  "generated_at": "2026-12-28T19:59:14+08:00",
   "snapshot_source": "em_datacenter",
   "pack_sources": [
     "yfinance",
     "snapshot:em_datacenter"
   ],
-  "run_id": "49498610398",
+  "run_id": "52289907954",
   "origin": "alphasift_rules",
   "candidates": [
     {
       "code": "300223",
       "name": "君正股份",
-      "price": 90.24,
+      "price": 77.8,
       "strategy": "balanced_alpha",
       "rank": 1,
       "reason": ""
     },
     {
-      "code": "300438",
-      "name": "鹏辉能源",
-      "price": 33.95,
+      "code": "600664",
+      "name": "哈药股份",
+      "price": 4.52,
       "strategy": "balanced_alpha",
       "rank": 2,
       "reason": ""
     },
     {
-      "code": "002738",
-      "name": "中矿资源",
-      "price": 33.07,
+      "code": "000155",
+      "name": "川能动力",
+      "price": 8.75,
       "strategy": "balanced_alpha",
       "rank": 3,
       "reason": ""
     },
     {
-      "code": "002008",
-      "name": "大族激光",
-      "price": 50.78,
+      "code": "300457",
+      "name": "赢合科技",
+      "price": 17.4,
       "strategy": "balanced_alpha",
       "rank": 4,
       "reason": ""
     },
     {
-      "code": "603345",
-      "name": "安井食品",
-      "price": 95.06,
+      "code": "300438",
+      "name": "鹏辉能源",
+      "price": 32.58,
       "strategy": "balanced_alpha",
       "rank": 5,
       "reason": ""
@@ -52,7 +52,7 @@
     {
       "code": "000001",
       "name": "平安银行",
-      "price": 11.91,
+      "price": 12.08,
       "strategy": "blue_chip_income",
       "rank": 1,
       "reason": ""
@@ -60,7 +60,7 @@
     {
       "code": "601668",
       "name": "中国建筑",
-      "price": 4.82,
+      "price": 4.8,
       "strategy": "blue_chip_income",
       "rank": 2,
       "reason": ""
@@ -68,143 +68,143 @@
     {
       "code": "000651",
       "name": "格力电器",
-      "price": 40.1,
+      "price": 39.35,
       "strategy": "blue_chip_income",
       "rank": 3,
       "reason": ""
     },
     {
-      "code": "600150",
-      "name": "中国船舶",
-      "price": 36.14,
+      "code": "600309",
+      "name": "万华化学",
+      "price": 66.72,
       "strategy": "blue_chip_income",
       "rank": 4,
       "reason": ""
     },
     {
-      "code": "000338",
-      "name": "潍柴动力",
-      "price": 18.86,
+      "code": "301308",
+      "name": "江波龙",
+      "price": 169.45,
       "strategy": "blue_chip_income",
       "rank": 5,
       "reason": ""
     },
     {
-      "code": "688608",
-      "name": "恒玄科技",
-      "price": 117.5,
+      "code": "002709",
+      "name": "天赐材料",
+      "price": 24.7,
       "strategy": "capital_heat",
       "rank": 1,
       "reason": ""
     },
     {
-      "code": "002281",
-      "name": "光迅科技",
-      "price": 106.89,
+      "code": "600391",
+      "name": "航发科技",
+      "price": 37.9,
       "strategy": "capital_heat",
       "rank": 2,
       "reason": ""
     },
     {
-      "code": "603915",
-      "name": "国茂股份",
-      "price": 18.65,
+      "code": "301377",
+      "name": "鼎泰高科",
+      "price": 153.36,
       "strategy": "capital_heat",
       "rank": 3,
       "reason": ""
     },
     {
-      "code": "002048",
-      "name": "宁波华翔",
-      "price": 19.45,
+      "code": "300454",
+      "name": "深信服",
+      "price": 167.0,
       "strategy": "capital_heat",
       "rank": 4,
       "reason": ""
     },
     {
-      "code": "601126",
-      "name": "四方股份",
-      "price": 29.91,
+      "code": "600392",
+      "name": "盛和资源",
+      "price": 16.34,
       "strategy": "capital_heat",
       "rank": 5,
       "reason": ""
     },
     {
-      "code": "601997",
-      "name": "贵阳银行",
-      "price": 5.91,
+      "code": "601577",
+      "name": "长沙银行",
+      "price": 10.26,
       "strategy": "dual_low",
       "rank": 1,
-      "reason": ""
-    },
-    {
-      "code": "601117",
-      "name": "中国化学",
-      "price": 7.23,
-      "strategy": "dual_low",
-      "rank": 2,
       "reason": ""
     },
     {
       "code": "600741",
       "name": "华域汽车",
-      "price": 16.52,
+      "price": 16.68,
       "strategy": "dual_low",
-      "rank": 3,
+      "rank": 2,
       "reason": ""
     },
     {
-      "code": "002466",
-      "name": "天齐锂业",
-      "price": 32.54,
+      "code": "601117",
+      "name": "中国化学",
+      "price": 7.45,
       "strategy": "dual_low",
-      "rank": 4,
+      "rank": 3,
       "reason": ""
     },
     {
       "code": "601233",
       "name": "桐昆股份",
-      "price": 20.46,
+      "price": 19.23,
+      "strategy": "dual_low",
+      "rank": 4,
+      "reason": ""
+    },
+    {
+      "code": "002466",
+      "name": "天齐锂业",
+      "price": 31.23,
       "strategy": "dual_low",
       "rank": 5,
       "reason": ""
     },
     {
-      "code": "000417",
-      "name": "合百集团",
-      "price": 6.24,
+      "code": "600699",
+      "name": "均胜电子",
+      "price": 18.79,
       "strategy": "oversold_reversal",
       "rank": 1,
       "reason": ""
     },
     {
-      "code": "002081",
-      "name": "金螳螂",
-      "price": 4.26,
+      "code": "300456",
+      "name": "赛微电子",
+      "price": 26.82,
       "strategy": "oversold_reversal",
       "rank": 2,
       "reason": ""
     },
     {
-      "code": "002558",
-      "name": "巨人网络",
-      "price": 19.05,
+      "code": "603127",
+      "name": "昭衍新药",
+      "price": 37.7,
       "strategy": "oversold_reversal",
       "rank": 3,
       "reason": ""
     },
     {
-      "code": "601872",
-      "name": "招商轮船",
-      "price": 14.53,
+      "code": "000426",
+      "name": "兴业银锡",
+      "price": 19.77,
       "strategy": "oversold_reversal",
       "rank": 4,
       "reason": ""
     },
     {
-      "code": "300957",
-      "name": "贝泰妮",
-      "price": 28.14,
+      "code": "688525",
+      "name": "佰维存储",
+      "price": 125.22,
       "strategy": "oversold_reversal",
       "rank": 5,
       "reason": ""
