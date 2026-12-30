@@ -1,0 +1,717 @@
+{
+  "strategy": "momentum_quality",
+  "market": "cn",
+  "strategy_version": "1.3",
+  "strategy_category": "framework",
+  "snapshot_count": 5577,
+  "after_filter_count": 23,
+  "picks": [
+    {
+      "rank": 1,
+      "code": "300017",
+      "name": "网宿科技",
+      "final_score": 76.4216,
+      "screen_score": 74.02163581711305,
+      "llm_score": null,
+      "ranking_reason": "",
+      "risk_summary": "",
+      "price": 19.51,
+      "change_pct": 1.35,
+      "amount": 2715693277.94,
+      "total_mv": 48323622044.0,
+      "turnover_rate": 5.69,
+      "volume_ratio": 0.92,
+      "pe_ratio": 63.53137343,
+      "pb_ratio": 4.70134138,
+      "industry": "互联网技术",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": 36.4285,
+      "signal_score": 86.0,
+      "ma_bullish": true,
+      "price_above_ma20": true,
+      "macd_status": "bullish",
+      "rsi_status": "neutral",
+      "breakout_20d_pct": -5.6576,
+      "range_20d_pct": 35.0056,
+      "volume_ratio_20d": 1.0371,
+      "body_pct": 2.0397,
+      "pullback_to_ma20_pct": 11.8404,
+      "consolidation_days_20d": 2,
+      "volatility_20d_pct": 47.9814,
+      "max_drawdown_20d_pct": -7.2316,
+      "atr_20_pct": 5.4551,
+      "daily_quality_score": 100.0,
+      "daily_quality_flags": "",
+      "daily_source": "pack",
+      "factor_scores": {
+        "value": 35.0054,
+        "liquidity": 91.3043,
+        "momentum": 81.9527,
+        "reversal": 39.9358,
+        "activity": 77.533,
+        "stability": 76.9284,
+        "size": 82.6087,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": null,
+      "llm_sector": "",
+      "llm_theme": "",
+      "llm_tags": [],
+      "llm_catalysts": [],
+      "llm_risks": [],
+      "llm_thesis": "",
+      "llm_style_fit": "",
+      "llm_watch_items": [],
+      "llm_invalidators": [],
+      "risk_score": 0.0,
+      "risk_level": "low",
+      "risk_penalty": 0.0,
+      "risk_flags": [],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: capital_confirmed"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 2.4
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [],
+          "tags": [
+            "capital_confirmed"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "capital_confirmed"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 2,
+      "code": "600933",
+      "name": "爱柯迪",
+      "final_score": 75.0988,
+      "screen_score": 72.3988296762226,
+      "llm_score": null,
+      "ranking_reason": "",
+      "risk_summary": "",
+      "price": 18.38,
+      "change_pct": 1.38,
+      "amount": 711588952.0,
+      "total_mv": 18930690697.0,
+      "turnover_rate": 3.95,
+      "volume_ratio": 1.12,
+      "pe_ratio": 19.28440633,
+      "pb_ratio": 1.92844312,
+      "industry": "汽车",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": 43.8472,
+      "signal_score": 80.0,
+      "ma_bullish": true,
+      "price_above_ma20": true,
+      "macd_status": "bullish",
+      "rsi_status": "overbought",
+      "breakout_20d_pct": -1.1469,
+      "range_20d_pct": 50.6414,
+      "volume_ratio_20d": 1.0746,
+      "body_pct": -0.6487,
+      "pullback_to_ma20_pct": 14.5428,
+      "consolidation_days_20d": 6,
+      "volatility_20d_pct": 59.2067,
+      "max_drawdown_20d_pct": -4.3702,
+      "atr_20_pct": 5.0635,
+      "daily_quality_score": 100.0,
+      "daily_quality_flags": "",
+      "daily_source": "pack",
+      "factor_scores": {
+        "value": 81.7989,
+        "liquidity": 47.8261,
+        "momentum": 82.0632,
+        "reversal": 21.5964,
+        "activity": 80.7445,
+        "stability": 71.067,
+        "size": 39.1304,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": null,
+      "llm_sector": "",
+      "llm_theme": "",
+      "llm_tags": [],
+      "llm_catalysts": [],
+      "llm_risks": [],
+      "llm_thesis": "",
+      "llm_style_fit": "",
+      "llm_watch_items": [],
+      "llm_invalidators": [],
+      "risk_score": 12.5,
+      "risk_level": "low",
+      "risk_penalty": 1.5,
+      "risk_flags": [
+        "rsi_overbought"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: value_quality、capital_confirmed"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 4.2
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [],
+          "tags": [
+            "value_quality",
+            "capital_confirmed"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "value_quality",
+        "capital_confirmed"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 3,
+      "code": "300454",
+      "name": "深信服",
+      "final_score": 72.3589,
+      "screen_score": 71.45890764089044,
+      "llm_score": null,
+      "ranking_reason": "",
+      "risk_summary": "",
+      "price": 178.1,
+      "change_pct": 0.27,
+      "amount": 2910505031.66,
+      "total_mv": 76860667696.0,
+      "turnover_rate": 5.67,
+      "volume_ratio": 1.01,
+      "pe_ratio": 73.25632249,
+      "pb_ratio": 6.62244777,
+      "industry": "计算机软件",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": 29.4488,
+      "signal_score": 90.3071,
+      "ma_bullish": true,
+      "price_above_ma20": true,
+      "macd_status": "bullish",
+      "rsi_status": "overbought",
+      "breakout_20d_pct": -3.5629,
+      "range_20d_pct": 46.9807,
+      "volume_ratio_20d": 1.2174,
+      "body_pct": 0.0562,
+      "pullback_to_ma20_pct": 20.6419,
+      "consolidation_days_20d": 2,
+      "volatility_20d_pct": 44.6089,
+      "max_drawdown_20d_pct": -5.0283,
+      "atr_20_pct": 4.9981,
+      "daily_quality_score": 100.0,
+      "daily_quality_flags": "",
+      "daily_source": "pack",
+      "factor_scores": {
+        "value": 18.6033,
+        "liquidity": 95.6522,
+        "momentum": 80.0118,
+        "reversal": 43.49,
+        "activity": 78.0134,
+        "stability": 82.0269,
+        "size": 95.6522,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": null,
+      "llm_sector": "",
+      "llm_theme": "",
+      "llm_tags": [],
+      "llm_catalysts": [],
+      "llm_risks": [],
+      "llm_thesis": "",
+      "llm_style_fit": "",
+      "llm_watch_items": [],
+      "llm_invalidators": [],
+      "risk_score": 12.5,
+      "risk_level": "low",
+      "risk_penalty": 1.5,
+      "risk_flags": [
+        "rsi_overbought"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: capital_confirmed"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 2.4
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [],
+          "tags": [
+            "capital_confirmed"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "capital_confirmed"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 4,
+      "code": "600320",
+      "name": "振华重工",
+      "final_score": 72.3524,
+      "screen_score": 69.65239248486957,
+      "llm_score": null,
+      "ranking_reason": "",
+      "risk_summary": "",
+      "price": 5.51,
+      "change_pct": 2.42,
+      "amount": 636481858.0,
+      "total_mv": 29088677804.0,
+      "turnover_rate": 3.44,
+      "volume_ratio": 1.94,
+      "pe_ratio": 29.78697191,
+      "pb_ratio": 1.81467192,
+      "industry": "通用设备",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": 36.595,
+      "signal_score": 80.0,
+      "ma_bullish": true,
+      "price_above_ma20": true,
+      "macd_status": "bullish",
+      "rsi_status": "overbought",
+      "breakout_20d_pct": 1.4733,
+      "range_20d_pct": 40.3715,
+      "volume_ratio_20d": 2.305,
+      "body_pct": 2.4164,
+      "pullback_to_ma20_pct": 17.4364,
+      "consolidation_days_20d": 5,
+      "volatility_20d_pct": 27.8923,
+      "max_drawdown_20d_pct": -2.3305,
+      "atr_20_pct": 2.6637,
+      "daily_quality_score": 100.0,
+      "daily_quality_flags": "",
+      "daily_source": "pack",
+      "factor_scores": {
+        "value": 77.538,
+        "liquidity": 34.7826,
+        "momentum": 81.6552,
+        "reversal": 5.0,
+        "activity": 82.6293,
+        "stability": 74.34,
+        "size": 60.8696,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": null,
+      "llm_sector": "",
+      "llm_theme": "",
+      "llm_tags": [],
+      "llm_catalysts": [],
+      "llm_risks": [],
+      "llm_thesis": "",
+      "llm_style_fit": "",
+      "llm_watch_items": [],
+      "llm_invalidators": [],
+      "risk_score": 12.5,
+      "risk_level": "low",
+      "risk_penalty": 1.5,
+      "risk_flags": [
+        "rsi_overbought"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: value_quality、capital_confirmed"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 4.2
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [],
+          "tags": [
+            "value_quality",
+            "capital_confirmed"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "value_quality",
+        "capital_confirmed"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    },
+    {
+      "rank": 5,
+      "code": "600256",
+      "name": "广汇能源",
+      "final_score": 72.0131,
+      "screen_score": 69.31311522928695,
+      "llm_score": null,
+      "ranking_reason": "",
+      "risk_summary": "",
+      "price": 8.02,
+      "change_pct": -0.74,
+      "amount": 1606011638.0,
+      "total_mv": 51263863771.0,
+      "turnover_rate": 3.18,
+      "volume_ratio": 1.78,
+      "pe_ratio": 16.5030104,
+      "pb_ratio": 1.93668006,
+      "industry": "煤炭",
+      "concepts": "",
+      "industry_rank": null,
+      "industry_change_pct": null,
+      "industry_heat_score": null,
+      "concept_heat_score": null,
+      "board_heat_score": null,
+      "board_heat_latest_score": null,
+      "board_heat_trend_score": null,
+      "board_heat_persistence_score": null,
+      "board_heat_cooling_score": null,
+      "board_heat_observations": null,
+      "board_heat_state": "",
+      "board_heat_summary": "",
+      "change_60d": 24.411,
+      "signal_score": 88.5439,
+      "ma_bullish": true,
+      "price_above_ma20": true,
+      "macd_status": "bullish",
+      "rsi_status": "overbought",
+      "breakout_20d_pct": -2.1951,
+      "range_20d_pct": 32.7771,
+      "volume_ratio_20d": 1.6814,
+      "body_pct": -0.2488,
+      "pullback_to_ma20_pct": 8.4179,
+      "consolidation_days_20d": 9,
+      "volatility_20d_pct": 34.2772,
+      "max_drawdown_20d_pct": -2.2796,
+      "atr_20_pct": 2.9949,
+      "daily_quality_score": 100.0,
+      "daily_quality_flags": "",
+      "daily_source": "pack",
+      "factor_scores": {
+        "value": 82.9511,
+        "liquidity": 78.2609,
+        "momentum": 76.8346,
+        "reversal": 56.62,
+        "activity": 80.9673,
+        "stability": 80.4053,
+        "size": 86.9565,
+        "theme_heat": 50.0,
+        "topic_alignment": 50.0
+      },
+      "llm_confidence": null,
+      "llm_sector": "",
+      "llm_theme": "",
+      "llm_tags": [],
+      "llm_catalysts": [],
+      "llm_risks": [],
+      "llm_thesis": "",
+      "llm_style_fit": "",
+      "llm_watch_items": [],
+      "llm_invalidators": [],
+      "risk_score": 12.5,
+      "risk_level": "low",
+      "risk_penalty": 1.5,
+      "risk_flags": [
+        "rsi_overbought"
+      ],
+      "excluded_by_risk": false,
+      "portfolio_penalty": 0.0,
+      "portfolio_flags": [],
+      "post_analysis_status": {
+        "scorecard": "completed"
+      },
+      "post_analysis_summaries": {
+        "scorecard": "本地后置评分: value_quality、capital_confirmed"
+      },
+      "post_analysis_score_deltas": {
+        "scorecard": 4.2
+      },
+      "post_analysis_results": {
+        "scorecard": {
+          "risk_flags": [],
+          "tags": [
+            "value_quality",
+            "capital_confirmed"
+          ]
+        }
+      },
+      "post_analysis_tags": [
+        "value_quality",
+        "capital_confirmed"
+      ],
+      "dsa_context": {},
+      "dsa_news": [],
+      "dsa_analysis_summary": "",
+      "deep_analysis_status": "not_requested",
+      "deep_analysis_query_id": "",
+      "deep_analysis_summary": "",
+      "deep_analysis_error": "",
+      "deep_analysis_result": null,
+      "deep_analysis_signal_score": null,
+      "deep_analysis_sentiment_score": null,
+      "deep_analysis_operation_advice": "",
+      "deep_analysis_trend_prediction": "",
+      "deep_analysis_risk_flags": [],
+      "topic_alignment_status": "unassessed",
+      "topic_alignment_role": "none",
+      "topic_alignment_reason": "缺少题材或热点路线标签，无法评估对齐",
+      "matched_topics": [],
+      "unmatched_topics": []
+    }
+  ],
+  "run_id": "1df2f4f7d443",
+  "track": "rules",
+  "llm_ranked": false,
+  "llm_market_view": "",
+  "llm_selection_logic": "",
+  "llm_portfolio_risk": "",
+  "llm_coverage": null,
+  "llm_parse_errors": [],
+  "degradation": [],
+  "snapshot_source": "em_datacenter",
+  "source_errors": [],
+  "deep_analysis_requested": false,
+  "post_analyzers": [
+    "scorecard"
+  ],
+  "daily_enriched": true,
+  "daily_enrich_count": 323,
+  "risk_enabled": true,
+  "portfolio_diversity_enabled": true,
+  "portfolio_concentration_notes": [
+    "Portfolio concentration bucket=科技电子: penalized=5, codes=300628:通信设备(-5.0),688692:计算机软件(-10.0),600570:计算机软件(-15.0),002017:通信设备(-15.0),300768:计算机软件(-15.0)",
+    "Portfolio concentration bucket=汽车: penalized=4, codes=603179:汽车(-5.0),002472:汽车(-10.0),603809:汽车(-15.0),300695:汽车(-15.0)",
+    "Portfolio concentration bucket=专用设备: penalized=1, codes=603337:专用设备(-5.0)",
+    "Portfolio hard cap bucket=科技电子: max=1, deferred=300628,688692,600570,002017,300768",
+    "Portfolio hard cap bucket=汽车: max=1, deferred=603179,002472,603809,300695",
+    "Portfolio hard cap bucket=专用设备: max=1, deferred=603337"
+  ],
+  "saved_path": "track/data/runs/1df2f4f7d443.json",
+  "created_at": "2026-12-30T12:06:09.576849+00:00",
+  "portfolio_topic_exposure": {
+    "互联网技术": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "300017"
+      ],
+      "overconcentrated": false
+    },
+    "周期资源": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "600256"
+      ],
+      "overconcentrated": false
+    },
+    "汽车": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "600933"
+      ],
+      "overconcentrated": false
+    },
+    "科技电子": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "300454"
+      ],
+      "overconcentrated": false
+    },
+    "通用设备": {
+      "count": 1,
+      "share_pct": 20.0,
+      "codes": [
+        "600320"
+      ],
+      "overconcentrated": false
+    }
+  },
+  "overconcentrated_topics": [],
+  "replacement_candidates": [
+    {
+      "code": "688097",
+      "name": "博众精工",
+      "bucket": "专用设备",
+      "sector": "专用设备",
+      "final_score": 63.7877
+    },
+    {
+      "code": "300770",
+      "name": "新媒股份",
+      "bucket": "广播电视",
+      "sector": "广播电视",
+      "final_score": 63.1186
+    },
+    {
+      "code": "002987",
+      "name": "京北方",
+      "bucket": "互联网服务",
+      "sector": "互联网服务",
+      "final_score": 56.5898
+    },
+    {
+      "code": "688018",
+      "name": "乐鑫科技",
+      "bucket": "半导体",
+      "sector": "半导体",
+      "final_score": 44.4736
+    },
+    {
+      "code": "000088",
+      "name": "盐田港",
+      "bucket": "基建航运",
+      "sector": "港口航运",
+      "final_score": 43.6688
+    }
+  ],
+  "daily_source_counts": {
+    "pack": 323
+  },
+  "daily_quality_flag_counts": {}
+}
