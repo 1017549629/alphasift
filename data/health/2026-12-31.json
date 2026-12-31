@@ -1,0 +1,179 @@
+{
+  "market": "cn",
+  "trade_date": "2026-12-31",
+  "status": "ready",
+  "recommendation_allowed": true,
+  "report_path": "data/report.json",
+  "alpha_version": "0.3.2",
+  "source_commit": "c9eadba22a1b62c128aabe598d8f49576e8dd2b7",
+  "run_id": "52960474288",
+  "run_attempt": "1",
+  "event": "push",
+  "pack_job_result": "success",
+  "snapshot_seconds": 11.94,
+  "snapshot_source": "em_datacenter",
+  "snapshot_quote_date": "2026-12-31",
+  "snapshot_rows": 5581,
+  "missing_fields": [],
+  "valid_snapshot_rows": 5578,
+  "excluded_snapshot_rows": 3,
+  "snapshot_coverage": 0.9994624619243863,
+  "coverage_reference": "2026-12-03 independent KlineShare SH/SZ counts and BSE listing list",
+  "coverage_reference_counts": {
+    "sh": 2318,
+    "sz": 2905,
+    "bj": 358
+  },
+  "venue_counts": {
+    "sz": 2903,
+    "sh": 2315,
+    "bj": 360
+  },
+  "venue_coverage": {
+    "sh": 0.9987057808455565,
+    "sz": 0.9993115318416523,
+    "bj": 1.0
+  },
+  "field_missing_counts": {
+    "price": 0,
+    "amount": 1,
+    "change_pct": 0,
+    "total_mv": 0,
+    "circ_mv": 0,
+    "pe_ratio": 0,
+    "pb_ratio": 0,
+    "volume_ratio": 3,
+    "turnover_rate": 0
+  },
+  "benchmark": "CSI 300",
+  "benchmark_source": "sina",
+  "benchmark_latest_date": "2026-12-31",
+  "pack_date": "2026-12-31",
+  "pack_sources": [
+    "yfinance",
+    "snapshot:em_datacenter"
+  ],
+  "pack_codes": 5588,
+  "pack_sessions": 250,
+  "pack_active_codes": 5578,
+  "pack_matching_codes": 5578,
+  "pack_active_coverage": 1.0,
+  "strategies": [
+    {
+      "market": "cn",
+      "strategy": "balanced_alpha",
+      "track": "rules",
+      "status": "ok",
+      "run_id": "9d2ead774107",
+      "picks": 5,
+      "snapshot_source": "em_datacenter",
+      "degradation": 0,
+      "seconds": 0.1
+    },
+    {
+      "market": "cn",
+      "strategy": "blue_chip_income",
+      "track": "rules",
+      "status": "ok",
+      "run_id": "e397ae915024",
+      "picks": 5,
+      "snapshot_source": "em_datacenter",
+      "degradation": 0,
+      "seconds": 0.0
+    },
+    {
+      "market": "cn",
+      "strategy": "capital_heat",
+      "track": "rules",
+      "status": "ok",
+      "run_id": "55fff6ed6058",
+      "picks": 5,
+      "snapshot_source": "em_datacenter",
+      "degradation": 0,
+      "seconds": 0.0
+    },
+    {
+      "market": "cn",
+      "strategy": "dual_low",
+      "track": "rules",
+      "status": "ok",
+      "run_id": "f2f11ec063de",
+      "picks": 5,
+      "snapshot_source": "em_datacenter",
+      "degradation": 0,
+      "seconds": 0.0
+    },
+    {
+      "market": "cn",
+      "strategy": "low_volatility_quality",
+      "track": "rules",
+      "status": "ok",
+      "run_id": "227593aab00e",
+      "picks": 5,
+      "snapshot_source": "em_datacenter",
+      "degradation": 0,
+      "seconds": 0.1
+    },
+    {
+      "market": "cn",
+      "strategy": "momentum_quality",
+      "track": "rules",
+      "status": "ok",
+      "run_id": "65f1a6bd9a14",
+      "picks": 5,
+      "snapshot_source": "em_datacenter",
+      "degradation": 0,
+      "seconds": 0.1
+    },
+    {
+      "market": "cn",
+      "strategy": "oversold_reversal",
+      "track": "rules",
+      "status": "ok",
+      "run_id": "b91d25bd8cab",
+      "picks": 5,
+      "snapshot_source": "em_datacenter",
+      "degradation": 0,
+      "seconds": 0.0
+    },
+    {
+      "market": "cn",
+      "strategy": "quality_value",
+      "track": "rules",
+      "status": "ok",
+      "run_id": "43d3f060e883",
+      "picks": 5,
+      "snapshot_source": "em_datacenter",
+      "degradation": 0,
+      "seconds": 0.1
+    },
+    {
+      "market": "cn",
+      "strategy": "shrink_pullback",
+      "track": "rules",
+      "status": "ok",
+      "run_id": "85b6e9eaf60a",
+      "picks": 5,
+      "snapshot_source": "em_datacenter",
+      "degradation": 0,
+      "seconds": 0.2
+    },
+    {
+      "market": "cn",
+      "strategy": "volume_breakout",
+      "track": "rules",
+      "status": "ok",
+      "run_id": "948b798ef525",
+      "picks": 5,
+      "snapshot_source": "em_datacenter",
+      "degradation": 0,
+      "seconds": 0.1
+    }
+  ],
+  "candidates_path": "data/candidates.json",
+  "candidate_rows": 25,
+  "generated_at": "2026-12-31T20:00:40+08:00",
+  "record_seconds": 20.15,
+  "evaluation_completed": true,
+  "evaluation_at": "2026-12-31T12:00:41+00:00"
+}
